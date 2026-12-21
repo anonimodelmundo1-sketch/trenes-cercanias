@@ -1,7 +1,7 @@
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
-    "timestamp": "1797881308"
+    "timestamp": "1797881566"
   },
   "entity": [{
     "id": "AVISO_533879",
@@ -1222,27 +1222,6 @@
           "language": "es"
         }, {
           "text": "SERVEI PER AUTOBÚS C-3: Pla alternatiu de transport per carretera. Més informació: https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2025/12/plan-transporte-c3-valencia\r\n",
-          "language": "es"
-        }]
-      }
-    }
-  }, {
-    "id": "AVISO_533886",
-    "alert": {
-      "activePeriod": [{
-        "start": "1797881100"
-      }],
-      "informedEntity": [{
-        "routeId": "41T0002C1"
-      }, {
-        "routeId": "41T0001C1"
-      }],
-      "descriptionText": {
-        "translation": [{
-          "text": "Línea C1. Tren con salida prevista a las 17:30h de la estación de Alacant Terminal con destino Murcia del Carmen, circula por El Reguerón con 82 minutos de retraso. Incidencia operativa.",
-          "language": "es"
-        }, {
-          "text": "Línea C1. Tren con salida prevista a las 17:30h de la estación de Alacant Terminal con destino Murcia del Carmen, circula por El Reguerón con 82 minutos de retraso. Incidencia operativa.",
           "language": "es"
         }]
       }

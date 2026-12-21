@@ -1,6 +1,6 @@
-veh 200 168829 application/json
-trip 200 158145 application/json
-alert 200 73614 application/json
+veh 200 171011 application/json
+trip 200 160960 application/json
+alert 200 72824 application/json
 gtfs 200 15654491 application/zip
         2 /tmp/z/g/agency.txt
       451 /tmp/z/g/calendar.txt
