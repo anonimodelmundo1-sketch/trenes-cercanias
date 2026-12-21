@@ -2,7 +2,7 @@
 <title>Trenes de Cercanías en tiempo real</title><meta name="description" content="Mira dónde está tu tren de Cercanías o Rodalies, cuánto le falta y si viene con retraso. Gratis y sin registro.">
 <meta property="og:title" content="¿Dónde está mi tren de Cercanías?"><meta property="og:description" content="Trenes en el mapa, minutos que faltan, retrasos y avisos en toda España.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123c3a'/%3E%3Crect x='8' y='5' width='16' height='18' rx='5' fill='%23fff'/%3E%3Crect x='11' y='9' width='10' height='6' rx='1' fill='%23123c3a'/%3E%3Cpath d='M10 28l3-4M22 28l-3-4' stroke='%23ffc145' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/comun/letras.css"><link rel="stylesheet" href="/comun/leaflet.css">
 <style>:root{color-scheme:light dark;--f:Barlow;--bg:light-dark(#fff,#0c1817);--ink:light-dark(#0e2322,#eaf5f3);--dim:light-dark(#46605e,#aac5c1);--line:light-dark(#d2dfdd,#2a403e);--top:#123c3a;--main:#1a5f5b;--a:light-dark(#1a5f5b,#8fd6cd);--ok:light-dark(#176b3a,#7fdca2);--mal:light-dark(#b3261e,#ffb0a6)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--f),system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/430px minmax(0,1fr)}
@@ -29,8 +29,8 @@ body{font-size:18px}.l{display:inline-flex;align-items:center;justify-content:ce
 #ow:not(:empty){background:#ffc145;color:#2b1d00;padding:4px 10px;border-radius:6px;font-size:16px}</style></head>
 <body><header><h1>¿Dónde está mi tren?</h1><p id="age">Cercanías y Rodalies</p><span id="ow"></span></header>
 <aside><div class="row"><input id="q" type="search" placeholder="Escribe tu estación" aria-label="Escribe tu estación" autocomplete="off"><button id="gps" class="go">Cerca de mí</button></div><div id="r" aria-live="polite"></div><div id="p"><p>Cargando.</p></div>
-<p class="s" style="margin-top:24px">Origen de los datos: Renfe Operadora, CC BY 4.0. Los retrasos son los que calcula esta página con esos datos y pueden cambiar. Esta página no es de Renfe. No guarda tu ubicación.</p></aside><div id="map" aria-label="Mapa de trenes"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script>
+<p class="s" style="margin-top:24px">Origen de los datos: Renfe Operadora, CC BY 4.0. Los retrasos son los que calcula esta página con esos datos y pueden cambiar. Esta página no es de Renfe. No guarda ni envía tu ubicación. <a href="/privacidad.html" target="_top">Privacidad y condiciones</a>.</p></aside><div id="map" aria-label="Mapa de trenes"></div>
+<script src="/comun/leaflet.js"></script><script>
 const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),nrm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const get=(u,ms=25000,t="json")=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r[t]()}).finally(()=>clearTimeout(k))};
 const dist=(a,b,c,d)=>Math.hypot((a-c)*111.32,(b-d)*111.32*Math.cos((a+c)/2*Math.PI/180)),km=v=>v<1?Math.round(v*100)*10+" m":v.toFixed(v<10?1:0).replace(".",",")+" km";
