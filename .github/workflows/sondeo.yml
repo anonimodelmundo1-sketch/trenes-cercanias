@@ -1,0 +1,24 @@
+name: Prueba de datos
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p muestra /tmp/z; cd muestra
+          get(){ curl -sSL --compressed --max-time 240 -w "$1 %{http_code} %{size_download} %{content_type}\n" -o "$2" "$3" >> estado.txt 2>&1 || true; }
+          : > estado.txt
+          get veh veh.json https://gtfsrt.renfe.com/vehicle_positions.json
+          get trip trip.json https://gtfsrt.renfe.com/trip_updates.json
+          get alert alert.json https://gtfsrt.renfe.com/alerts.json
+          get gtfs /tmp/z/g.zip https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip
+          (cd /tmp/z && unzip -oq g.zip -d g || true)
+          wc -l /tmp/z/g/* >> estado.txt || true
+          for f in /tmp/z/g/*; do head -n 400 "$f" > "g_$(basename $f)"; done
+          cp /tmp/z/g/routes.txt /tmp/z/g/stops.txt . || true
+          cat estado.txt
+          cd ..; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add muestra; git commit -qm "Muestra de datos" && git push
