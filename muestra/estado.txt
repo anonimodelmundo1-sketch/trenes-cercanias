@@ -1,0 +1,13 @@
+veh 200 168829 application/json
+trip 200 158145 application/json
+alert 200 73614 application/json
+gtfs 200 15654491 application/zip
+        2 /tmp/z/g/agency.txt
+      451 /tmp/z/g/calendar.txt
+      277 /tmp/z/g/routes.txt
+   124333 /tmp/z/g/shapes.txt
+  1809911 /tmp/z/g/stop_times.txt
+     1152 /tmp/z/g/stops.txt
+       20 /tmp/z/g/transfers.txt
+   130756 /tmp/z/g/trips.txt
+  2066902 total
