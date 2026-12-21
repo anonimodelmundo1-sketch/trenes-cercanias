@@ -1,7 +1,7 @@
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
-    "timestamp": "1797881566"
+    "timestamp": "1797881605"
   },
   "entity": [{
     "id": "AVISO_533879",
@@ -735,6 +735,39 @@
       "descriptionText": {
         "translation": [{
           "text": "Renfe Cercanías Málaga informa que la estación de Plaza Mayor no es accesible temporalmente para PMR. Rogamos disculpen las molestias",
+          "language": "es"
+        }]
+      }
+    }
+  }, {
+    "id": "AVISO_533880",
+    "alert": {
+      "activePeriod": [{
+        "start": "1797881520"
+      }],
+      "informedEntity": [{
+        "routeId": "40T0049C2"
+      }, {
+        "routeId": "40T0030C2"
+      }, {
+        "routeId": "40T0006C2"
+      }, {
+        "routeId": "40T0029C2"
+      }, {
+        "routeId": "40T0005C2"
+      }, {
+        "routeId": "40T0050C2"
+      }, {
+        "routeId": "40T0052C2"
+      }, {
+        "routeId": "40T0051C2"
+      }],
+      "descriptionText": {
+        "translation": [{
+          "text": "Línea C2. Tren con salida prevista a las 19:30h de la estación de València Nord con destino l\u0027Alcúdia, circula por La Pobla Llarga con 16 minutos de retraso. \t\t\t\t",
+          "language": "es"
+        }, {
+          "text": "Línia C2. Tren amb eixida prevista a les 19:30h de l\u0027estació de València Nord amb destinació l\u0027Alcúdia, circula per La Pobla Llarga amb 16 minuts de retard. \t\t",
           "language": "es"
         }]
       }
