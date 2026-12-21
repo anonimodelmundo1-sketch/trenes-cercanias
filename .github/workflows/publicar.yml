@@ -1,0 +1,36 @@
+name: Actualizar horarios y publicar
+on:
+  schedule:
+    - cron: "7 1 * * *"
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Descargar los horarios oficiales de Renfe
+        run: |
+          curl -fsSL --retry 5 --retry-delay 30 --retry-all-errors -o /tmp/g.zip https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip
+          mkdir -p /tmp/g && unzip -oq /tmp/g.zip -d /tmp/g
+      - name: Generar los datos
+        run: |
+          mkdir -p /tmp/web && node generar.mjs /tmp/g /tmp/web/datos
+          cp index.html /tmp/web/ && touch /tmp/web/.nojekyll
+          if [ -f muestra.sh ]; then bash muestra.sh /tmp/web/muestra; fi
+      - name: Publicar
+        run: |
+          N="github-actions[bot]"; M="41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "$N"; git config user.email "$M"
+          if [ "$(date +%d)" = "01" ]; then date -u > actividad.txt; git add actividad.txt; git commit -qm "Sigue activo" && git push || true; fi
+          cd /tmp/web && git init -q -b web && git config user.name "$N" && git config user.email "$M"
+          git add -A && git commit -qm "Horarios actualizados"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web
